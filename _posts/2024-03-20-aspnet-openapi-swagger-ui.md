@@ -2,7 +2,7 @@
 title: ASP.NET - Streamlining OpenAPI Documentation
 layout: post
 comments: true
-published: true
+published: false
 description: 
 keywords: aspnet, csharp, dotnet, openapi, swagger, documentation
 ---
