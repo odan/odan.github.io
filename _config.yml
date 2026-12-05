@@ -1,5 +1,8 @@
 title: Daniel Opitz - Blog
 description: Developer, Trainer, Open Source Contributor
+markdown: kramdown
+kramdown:
+  syntax_highlighter: none
 url: https://odan.github.io
 
 github:
