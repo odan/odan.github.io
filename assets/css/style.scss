@@ -16,8 +16,8 @@
   --card-shadow: 0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.06);
   --nav-bg: rgba(255,255,255,.85);
   --accent: #7c3aed;
-  --code-bg: #1e293b;
-  --code-text: #e2e8f0;
+  --code-bg: var(--bg);
+  --code-text: var(--text);
   --inline-code-bg: #f1f5f9;
   --heading: #0f172a;
   --blockquote-border: #7c3aed;
@@ -40,8 +40,6 @@
   --card-shadow: 0 1px 3px rgba(0,0,0,.3);
   --nav-bg: rgba(15,23,42,.85);
   --accent: #a78bfa;
-  --code-bg: #0f172a;
-  --code-text: #e2e8f0;
   --inline-code-bg: #1e293b;
   --heading: #f1f5f9;
   --blockquote-border: #a78bfa;
@@ -421,8 +419,8 @@ li code {
 
 /* Code Blocks */
 pre {
-  background: var(--code-bg);
-  color: var(--code-text);
+  background: var(--bg) !important;
+  color: var(--text);
   padding: 0;
   border-radius: 0;
   overflow-x: auto;
@@ -440,8 +438,8 @@ pre code {
 }
 pre code.hljs {
   display: block;
-  background: var(--code-bg) !important;
-  color: var(--code-text);
+  background: var(--bg) !important;
+  color: var(--text) !important;
   padding: 0;
 }
 pre::-webkit-scrollbar {
