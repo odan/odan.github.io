@@ -438,19 +438,17 @@ pre code {
   color: inherit;
   font-size: inherit;
 }
-.shiki {
+pre[class*="language-"] {
   background: var(--code-bg) !important;
-  color: var(--code-text) !important;
+  color: var(--code-text);
+  padding: 0 !important;
+  border: 0;
+  border-radius: 0 !important;
+  text-shadow: none !important;
 }
-[data-theme="dark"] .shiki,
-[data-theme="dark"] .shiki span {
-  color: var(--shiki-dark) !important;
-  background-color: var(--shiki-dark-bg) !important;
-}
-[data-theme="light"] .shiki,
-[data-theme="light"] .shiki span {
-  color: var(--shiki-light) !important;
-  background-color: var(--shiki-light-bg) !important;
+code[class*="language-"] {
+  color: inherit;
+  text-shadow: none !important;
 }
 pre::-webkit-scrollbar {
   height: 6px;
