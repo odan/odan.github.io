@@ -21,41 +21,48 @@
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link rel="stylesheet" href="{{ '/assets/css/style.css?v=' | append: site.github.build_revision | relative_url }}">
     <link href="https://fonts.bunny.net/css?family=inter:400,500,600,700,800|jetbrains-mono:400,500" rel="stylesheet" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.12.0/styles/vs-dark.min.css" media="(prefers-color-scheme: dark)" id="hljs-dark">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.12.0/styles/vs.min.css" media="(prefers-color-scheme: light)" id="hljs-light">
     <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico?">
     <script type="module"
         src="https://cdn.jsdelivr.net/npm/@hotwired/turbo@latest/dist/turbo.es2017-esm.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.12.0/highlight.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.12.0/languages/csharp.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.12.0/languages/java.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.12.0/languages/php.min.js"></script>
-    <script>
-        (function () {
-            function highlightCode(root) {
-                root.querySelectorAll('pre code').forEach(function (code) {
-                    var aliases = { cs: 'csharp', sh: 'bash', shell: 'bash', yml: 'yaml', html: 'xml' };
-                    code.className = code.className.replace(/language-([\w-]+)/g, function (match, lang) {
-                        return 'language-' + (aliases[lang] || lang);
+    <script type="module">
+        import { codeToHtml } from 'https://esm.sh/shiki@4.6.0';
+
+        const languageAliases = {
+            cs: 'csharp',
+            sh: 'bash',
+            shell: 'bash',
+            yml: 'yaml'
+        };
+
+        async function highlightCode(root) {
+            const codeBlocks = root.querySelectorAll('pre:not(.shiki) code');
+
+            for (const code of codeBlocks) {
+                const pre = code.closest('pre');
+                const languageClass = Array.from(code.classList).find((name) => name.startsWith('language-'));
+                const language = languageClass ? languageClass.slice('language-'.length) : 'text';
+                let html;
+                try {
+                    html = await codeToHtml(code.textContent, {
+                        lang: languageAliases[language] || language,
+                        themes: { light: 'light-plus', dark: 'dark-plus' }
                     });
-                    hljs.highlightElement(code);
-                });
+                } catch (error) {
+                    html = await codeToHtml(code.textContent, {
+                        lang: 'text',
+                        themes: { light: 'light-plus', dark: 'dark-plus' }
+                    });
+                }
+                const highlighted = new DOMParser().parseFromString(html, 'text/html').querySelector('pre');
+
+                if (highlighted) {
+                    pre.replaceWith(highlighted);
+                }
             }
-            function syncHighlightTheme() {
-                var dark = document.documentElement.getAttribute('data-theme') === 'dark';
-                document.getElementById('hljs-dark').media = dark ? 'all' : 'not all';
-                document.getElementById('hljs-light').media = dark ? 'not all' : 'all';
-            }
-            document.addEventListener('DOMContentLoaded', function () {
-                highlightCode(document);
-                syncHighlightTheme();
-            });
-            document.addEventListener('turbo:load', function () {
-                highlightCode(document);
-                syncHighlightTheme();
-            });
-            document.addEventListener('theme-change', syncHighlightTheme);
-        })();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => highlightCode(document));
+        document.addEventListener('turbo:load', () => highlightCode(document));
     </script>
     <meta name="view-transition" content="same-origin">
     <meta name="turbo-prefetch" content="false">
@@ -106,7 +113,6 @@
                 var next = cur === 'dark' ? 'light' : 'dark';
                 document.documentElement.setAttribute('data-theme', next);
                 localStorage.setItem('theme', next);
-                document.dispatchEvent(new Event('theme-change'));
             });
 
             var hamburger = document.getElementById('hamburger');

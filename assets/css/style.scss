@@ -438,6 +438,20 @@ pre code {
   color: inherit;
   font-size: inherit;
 }
+.shiki {
+  background: var(--code-bg) !important;
+  color: var(--code-text) !important;
+}
+[data-theme="dark"] .shiki,
+[data-theme="dark"] .shiki span {
+  color: var(--shiki-dark) !important;
+  background-color: var(--shiki-dark-bg) !important;
+}
+[data-theme="light"] .shiki,
+[data-theme="light"] .shiki span {
+  color: var(--shiki-light) !important;
+  background-color: var(--shiki-light-bg) !important;
+}
 pre::-webkit-scrollbar {
   height: 6px;
 }
