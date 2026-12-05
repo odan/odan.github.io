@@ -1,4 +1,4 @@
-class jekyllSearch {
+window.jekyllSearch = class {
   constructor(dataSource, searchField, resultsList, siteURL) {
     this.dataSource = dataSource
     this.searchField = document.querySelector(searchField)
@@ -58,4 +58,4 @@ class jekyllSearch {
       }
     })
   }
-}
+};

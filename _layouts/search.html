@@ -15,7 +15,7 @@ layout: default
 <script src="{{ '/assets/fetch.js' | relative_url }}"></script>
 <script src="{{ '/assets/search.js' | relative_url }}"></script>
 <script>
-    var search = new jekyllSearch(
+    var search = new window.jekyllSearch(
         '{{ "/assets/search.json" | relative_url }}',
         '#search',
         '#list',
