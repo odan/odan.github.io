@@ -423,14 +423,14 @@ li code {
 pre {
   background: var(--code-bg);
   color: var(--code-text);
-  padding: 20px 24px;
-  border-radius: 12px;
+  padding: 0;
+  border-radius: 0;
   overflow-x: auto;
   font-size: 14px;
   line-height: 1.6;
   font-family: "JetBrains Mono", Consolas, monospace;
   margin: 0 0 24px;
-  border: 1px solid var(--border);
+  border: 0;
 }
 pre code {
   background: none;
