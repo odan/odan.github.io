@@ -50,7 +50,11 @@ I have not seen the same slowdown when throwing exceptions in Java. That makes m
 
 ## Which approach should you choose?
 
-Choose `Results.ValidationProblem(...)` if performance is important. Throw `ValidationException` if you prefer to handle, transform and log all validation errors centrally in a middleware.
+Use `Results.ValidationProblem(...)` for expected validation failures. Throw exceptions for rare, unexpected events that indicate a technical error. This is what exceptions are for: failures that should not happen during normal operation.
+
+Returning an error result for every possible technical failure can lead to repeated `if` checks throughout the call chain, as is common in Go. That can make the normal path harder to read and maintain. Keep expected outcomes, such as invalid input, in the result flow; reserve exceptions for exceptional failures.
+
+If you want to handle, transform, and log validation failures centrally in middleware, throwing `ValidationException` is also an option. Just keep in mind the performance cost when validation failures are frequent.
 
 ## Read more
 
