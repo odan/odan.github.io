@@ -1,5 +1,5 @@
 ---
-title: ASP.NET Core: The Performance Cost of Throwing Exceptions
+title: ASP.NET Core - The Performance Cost of Throwing Exceptions
 layout: post
 comments: true
 published: true
