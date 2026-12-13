@@ -1,5 +1,5 @@
 ---
-title: Move MySQL's data directory on Ubuntu
+title: Moving MySQL data directory
 layout: post
 comments: true
 published: true
