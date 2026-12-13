@@ -14,10 +14,10 @@ Want your USB stick to stand out in the file manager? You can give it a custom i
 1. Copy a square PNG icon to the root of the drive and name it `VolumeIcon.png`.
 2. Create a plain text file named `autorun.inf` in the same location:
 
-   ```ini
-   [autorun]
-   icon=VolumeIcon.png
-   ```
+```ini
+[autorun]
+icon=VolumeIcon.png
+```
 
 3. Safely eject the drive and reconnect it.
 
