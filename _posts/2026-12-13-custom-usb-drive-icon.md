@@ -3,37 +3,30 @@ title: Give your USB drive a custom icon on Linux, Windows and Mac
 layout: post
 comments: true
 published: true
-description: Add a custom icon to a USB drive in Linux Mint and Windows with autorun.inf, and learn how macOS handles volume icons.
+description: Add a custom icon to a USB drive on Linux and Windows with autorun.inf, and on macOS with an ICNS volume icon.
 keywords: usb, icon, linux, windows, macos, autorun.inf
 ---
 
-Want your USB stick to stand out in the file manager? You can give it a custom icon that travels with the drive. On Linux Mint with Nemo and on Windows, this takes just two files in the drive's root directory.
+Want your USB stick to stand out in the file manager? You can give it a custom icon that travels with the drive. The setup is simple and only takes a few minutes.
 
-## How it works
+## Linux and Windows
 
-1. Prepare a square PNG icon, preferably with a transparent background. Give it a filename without spaces, such as `VolumeIcon.png`.
-2. Copy the PNG file to the root of the USB drive.
-3. Create a plain text file named `autorun.inf` in the same directory, with this content:
+1. Copy a square PNG icon to the root of the drive and name it `VolumeIcon.png`.
+2. Create a plain text file named `autorun.inf` in the same location:
 
    ```ini
    [autorun]
    icon=VolumeIcon.png
    ```
 
-4. Safely eject the drive, then reconnect it.
+3. Safely eject the drive and reconnect it.
 
-The filename in `autorun.inf` must match the image filename exactly. Both files need to be in the root of the drive, not inside a folder. After reconnecting, Linux Mint (Nemo) and Windows may show the custom icon, depending on their settings and version.
+The filenames must match exactly. Windows may not show the icon if AutoRun is disabled. For older Windows versions, an ICO icon may be more compatible; name it `VolumeIcon.ico` and set `icon=VolumeIcon.ico`
 
-## Notes
+## macOS
 
-- PNG works well on Linux. For compatibility with older Windows versions, an ICO file may work better; use its filename in the `icon=` line.
-- Windows may disable AutoRun behavior for removable drives, so the icon might not appear on every Windows setup.
-- This `autorun.inf` method does not set a custom icon in macOS. macOS uses an ICNS volume icon named `.VolumeIcon.icns`, or you can set an icon manually in Get Info.
+Use an ICNS icon named `.VolumeIcon.icns` and copy it to the root of the drive. Eject and reconnect the drive to see the icon.
 
-## Where to find icons
+## Icons
 
-For high-quality, Mac-style icons, see [macosicons.com's USB-C icon](https://macosicons.com/icon/usb-c-9RueOWsLeb). The site offers free USB and USB-C icons in PNG and ICNS formats.
-
-You can also download a [complete example set](https://github.com/user-attachments/files/36282603/drive-icon.zip) with the files ready to copy to the root of your USB drive.
-
-With these files in place, your USB drive gets a personal touch on systems that support and allow the `autorun.inf` icon method.
+Find free USB icons in PNG and ICNS formats at [macosicons.com](https://macosicons.com/icon/usb-c-9RueOWsLeb), or download the [complete example set](https://github.com/user-attachments/files/36282603/drive-icon.zip).
