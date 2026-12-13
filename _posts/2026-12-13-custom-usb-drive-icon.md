@@ -1,5 +1,5 @@
 ---
-title: Give your USB drive a custom icon on Linux, Windows and Mac
+title: Custom USB drive icon
 layout: post
 comments: true
 published: true
